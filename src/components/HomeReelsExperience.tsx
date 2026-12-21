@@ -136,12 +136,15 @@ export default function HomeReelsExperience({ events, activeGathering }: HomeRee
   };
 
   const isOnReelSlide = activeIndex >= 1 && activeIndex <= events.length;
+  // The hero and every reel sit on a full-bleed photo, so the navbar needs its
+  // dark glass style there; only the final light screen uses the light navbar.
+  const isOnPhotoScreen = activeIndex <= events.length;
 
   return (
     <div className="relative h-[100dvh] w-full overflow-hidden">
       {/* Floating Navbar stays accessible across every snap screen */}
       <div className="fixed top-0 inset-x-0 z-50">
-        <Navbar variant={isOnReelSlide ? 'dark' : 'light'} />
+        <Navbar variant={isOnPhotoScreen ? 'dark' : 'light'} />
       </div>
 
       {/* Desktop Right-side Up / Down Snap Controls (positioned cleanly above action rail) */}
