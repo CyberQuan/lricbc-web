@@ -18,8 +18,7 @@ export default function Navbar({ variant = 'light' }: { variant?: 'light' | 'dar
   type NavLink = { href: string; label: string; external?: boolean }
   const navLinks: NavLink[] = [
     { href: '/', label: t('nav.home') },
-    // Temporarily hidden while improving the Special Events page
-    // { href: '/special-event', label: t('nav.specialEvent') },
+    { href: '/special-event', label: t('nav.specialEvent') },
     { href: '/about', label: t('nav.about') },
     { href: '/online-worship', label: t('nav.onlineWorship') || 'Online Worship' },
     { href: '/updates', label: t('nav.updates') },
@@ -67,7 +66,7 @@ export default function Navbar({ variant = 'light' }: { variant?: 'light' | 'dar
         </div>
 
         {/* Desktop Navigation */}
-        <div className="hidden lg:flex lg:items-center lg:space-x-4">
+        <div className="hidden xl:flex xl:items-center xl:space-x-4">
           {navLinks.map((link) => {
             if (link.external) {
               return (
@@ -118,7 +117,7 @@ export default function Navbar({ variant = 'light' }: { variant?: 'light' | 'dar
         </div>
 
         {/* Mobile Navigation Toggle */}
-        <div className="flex items-center space-x-2 lg:hidden">
+        <div className="flex items-center space-x-2 xl:hidden">
           <LanguageSwitcher variant={variant} />
           <Button
             variant="ghost"
@@ -136,7 +135,7 @@ export default function Navbar({ variant = 'light' }: { variant?: 'light' | 'dar
       {/* Mobile Menu */}
       {isMenuOpen && (
         <div
-          className={`container mx-auto px-4 py-6 lg:hidden backdrop-blur-xl border-t shadow-xl animate-in slide-in-from-top-5 duration-300 ${
+          className={`container mx-auto px-4 py-6 xl:hidden backdrop-blur-xl border-t shadow-xl animate-in slide-in-from-top-5 duration-300 ${
             isDark
               ? 'bg-slate-950/90 border-white/15 text-white'
               : 'bg-white/90 border-slate-100'

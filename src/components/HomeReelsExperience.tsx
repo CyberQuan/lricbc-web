@@ -13,11 +13,13 @@ import {
 } from 'lucide-react';
 import Navbar from '@/components/Navbar';
 import Hero from '@/components/Hero';
+import EventHero from '@/components/EventHero';
 import Footer from '@/components/Footer';
 import EventReelSlide from '@/components/EventReelSlide';
 import { requestGooglePhotosAccess } from '@/lib/gallery-actions';
 import type { PublicGalleryEvent } from '@/lib/local-gallery';
 import type { CheckinCategoryId } from '@/lib/checkin/categories';
+import type { HomepageEvent } from '@/types/special-event';
 
 const ERROR_KEYS: Record<string, string> = {
   invalid_password: 'gallery.passwordIncorrect',
@@ -29,9 +31,10 @@ const ERROR_KEYS: Record<string, string> = {
 interface HomeReelsExperienceProps {
   events: PublicGalleryEvent[];
   activeGathering: CheckinCategoryId | null;
+  homepageEvent: HomepageEvent | null;
 }
 
-export default function HomeReelsExperience({ events, activeGathering }: HomeReelsExperienceProps) {
+export default function HomeReelsExperience({ events, activeGathering, homepageEvent }: HomeReelsExperienceProps) {
   const { t, i18n } = useTranslation('common');
   const checkinHref = i18n.language === 'en' ? '/checkin?lang=en' : '/checkin';
   const containerRef = useRef<HTMLDivElement | null>(null);
@@ -199,7 +202,11 @@ export default function HomeReelsExperience({ events, activeGathering }: HomeRee
           data-section-index={0}
           className="relative h-[100dvh] w-full snap-start snap-always overflow-hidden [&>section]:min-h-[100dvh] [&>section]:pt-16"
         >
-          <Hero activeGathering={activeGathering} checkinHref={checkinHref} />
+          {homepageEvent ? (
+            <EventHero event={homepageEvent} activeGathering={activeGathering} checkinHref={checkinHref} />
+          ) : (
+            <Hero activeGathering={activeGathering} checkinHref={checkinHref} />
+          )}
 
           {events.length > 0 && (
             <button

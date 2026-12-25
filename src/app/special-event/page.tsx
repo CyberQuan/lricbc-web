@@ -72,7 +72,7 @@ export default function SpecialEventPage() {
     };
   }, []);
 
-  const activeEvent = events.find(e => e.is_active) || events[0];
+  const activeEvent = events.find(e => e.is_active) || events.find(e => e.id === 'stay-tuned') || events[0];
   const archivedEvents = events.filter(e => e.id !== activeEvent?.id && e.id !== 'stay-tuned');
   const outreachArchiveLink = process.env.NEXT_PUBLIC_OUTREACH_ARCHIVE_LINK || '/outreach';
   const featuredReport = outreachReports.find((report) => report.featured) || outreachReports[0];
@@ -205,7 +205,7 @@ export default function SpecialEventPage() {
                         download
                       >
                         <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="浸4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
+                          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
                         </svg>
                         {file.label_zh} / {file.label_en}
                       </a>

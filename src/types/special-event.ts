@@ -3,6 +3,25 @@ export interface SpecialEventScheduleItem {
   leader: string;
 }
 
+// Everything the homepage's event first screen needs. Comes from the optional
+// `homepage:` block in an event's front matter.
+export interface HomepageEvent {
+  slug: string;
+  start: string; // YYYY-MM-DD, church time, inclusive
+  end: string; // YYYY-MM-DD, church time, inclusive
+  poster?: string;
+  title_en: string;
+  title_zh: string;
+  subtitle_en?: string;
+  subtitle_zh?: string;
+  when_en: string;
+  when_zh: string;
+  place: string;
+  background: string;
+  text: string;
+  accent: string;
+}
+
 export interface SpecialEvent {
   id: string;
   slug: string;
@@ -31,5 +50,6 @@ export interface SpecialEvent {
   zoomDetail?: string;
   renewalFooter?: string;
   contentHtml?: string;
+  homepage?: HomepageEvent;
   attachments?: { label_en: string; label_zh: string; filename: string }[];
 }

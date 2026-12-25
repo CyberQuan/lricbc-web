@@ -2,6 +2,7 @@ import { getRandomGalleryEvents, toPublicGalleryEvent, type PublicGalleryEvent }
 import HomeReelsExperience from '@/components/HomeReelsExperience';
 import { pageMetadata } from "@/lib/seo";
 import { defaultCategories } from '@/lib/checkin/categories';
+import { getHomepageEvent } from '@/lib/special-event-content';
 
 export const dynamic = 'force-dynamic';
 
@@ -45,5 +46,14 @@ export default async function Home() {
   // The gathering happening now (church time), so the hero can push check-in.
   const activeGathering = defaultCategories()[0] ?? null;
 
-  return <HomeReelsExperience events={reelEvents} activeGathering={activeGathering} />;
+  // During a special event the first screen becomes that event's own layout.
+  const homepageEvent = await getHomepageEvent();
+
+  return (
+    <HomeReelsExperience
+      events={reelEvents}
+      activeGathering={activeGathering}
+      homepageEvent={homepageEvent}
+    />
+  );
 }

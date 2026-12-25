@@ -1,7 +1,7 @@
 {
   "nav": {
     "home": "Home",
-    "specialEvent": "Special Event",
+    "specialEvent": "Events",
     "about": "About Us",
     "onlineWorship": "Online Worship",
     "updates": "Weekly Updates",
@@ -34,6 +34,7 @@
     "subtitle": "A home for faith, fellowship, and growth in Christ.",
     "cta": "Join Our Service",
     "checkin": "Check In",
+    "eventDetails": "Event Details",
     "checkinNow": "Check in: {{name}}"
   },
   "welcome": {

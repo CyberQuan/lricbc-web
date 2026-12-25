@@ -51,6 +51,7 @@ Visitors are welcome at every gathering. There are fellowships for families, chi
 
 - [About us: beliefs, vision, history, full schedule](${SITE_URL}/about)
 - [Online worship: live stream and recent services](${SITE_URL}/online-worship)
+- [Special events](${SITE_URL}/special-event)
 - [Contact and map](${SITE_URL}/contact)
 - [Weekly updates: pastor's messages](${SITE_URL}/updates)
 - [Weekly scripture readings](${SITE_URL}/devotion)

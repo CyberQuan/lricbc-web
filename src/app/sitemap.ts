@@ -9,6 +9,7 @@ const STATIC_PAGES: { path: string; priority: number; changeFrequency: 'weekly' 
   { path: '/about', priority: 0.9, changeFrequency: 'monthly' },
   { path: '/contact', priority: 0.8, changeFrequency: 'monthly' },
   { path: '/online-worship', priority: 0.8, changeFrequency: 'weekly' },
+  { path: '/special-event', priority: 0.8, changeFrequency: 'weekly' },
   { path: '/updates', priority: 0.7, changeFrequency: 'weekly' },
   { path: '/devotion', priority: 0.6, changeFrequency: 'weekly' },
   { path: '/giving', priority: 0.5, changeFrequency: 'monthly' },

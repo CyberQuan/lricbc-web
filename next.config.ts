@@ -23,21 +23,6 @@ const nextConfig: NextConfig = {
       },
     ];
   },
-  // Temporarily redirect Special Events pages to home while improving them
-  async redirects() {
-    return [
-      {
-        source: '/special-event',
-        destination: '/',
-        permanent: false,
-      },
-      {
-        source: '/special-event/:path*',
-        destination: '/',
-        permanent: false,
-      },
-    ];
-  },
 };
 
 export default nextConfig;

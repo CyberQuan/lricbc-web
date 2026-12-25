@@ -1,21 +1,35 @@
+import type { Metadata } from 'next';
 import Link from 'next/link';
 import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
 import { Card, CardContent } from '@/components/ui/card';
 import { notFound } from 'next/navigation';
 import { getSpecialEventBySlug } from '@/lib/special-event-content';
+import { pageMetadata } from '@/lib/seo';
 
 export const dynamic = 'force-dynamic';
 export const revalidate = 60;
 
 interface SpecialEventDetailPageProps {
-  params: {
+  params: Promise<{
     slug: string;
-  };
+  }>;
+}
+
+export async function generateMetadata({ params }: SpecialEventDetailPageProps): Promise<Metadata> {
+  const { slug } = await params;
+  const event = await getSpecialEventBySlug(slug);
+  if (!event) return {};
+  return pageMetadata({
+    path: `/special-event/${slug}`,
+    title: `${event.title_zh} ${event.title_en}`,
+    description: event.highlight || event.detail,
+  });
 }
 
 export default async function SpecialEventDetailPage({ params }: SpecialEventDetailPageProps) {
-  const event = await getSpecialEventBySlug(params.slug);
+  const { slug } = await params;
+  const event = await getSpecialEventBySlug(slug);
 
   if (!event) {
     notFound();
