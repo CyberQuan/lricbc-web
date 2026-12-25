@@ -50,6 +50,7 @@ public/gallery/metadata.json
 content/
 
 # Claude Code local settings/session files
-.claude/
+.claude/*
+!.claude/skills/
 # Contact form submissions (personal data; production stores them in Cloud Storage)
 contact-messages/

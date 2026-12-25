@@ -1,131 +1,34 @@
-# LRICBC Web Application
+# LRICBC Website
 
-This is the official web application for the **Little Rock Immanuel Chinese Baptist Church (LRICBC)**. The platform serves as a central hub for the congregation, providing access to bilingual worship programs, pastor's messages, and church updates.
+Website of Little Rock Immanuel Chinese Baptist Church (小石城以馬內利華語浸信會): [www.lricbc.org](https://www.lricbc.org).
 
-Currently hosted at [lricbc.org](https://lricbc.org) 
+Bilingual weekly updates, special events, online worship, photo gallery and Sunday check-in. Built with Next.js, Tailwind CSS and Markdown content, hosted on Google Cloud Run.
 
-## Key Features
+## Quick start
 
-- **Automated Content Integration:** Synchronizes directly with church records (Gmail) to fetch and process weekly worship materials.
-- **Bilingual Support:** Fully supports English and Chinese (Traditional) content for all worship programs and pastor's messages.
-- **Responsive Design:** Optimized for both desktop and mobile viewing to ensure the congregation can access materials anywhere.
-- **Media Sharing:** Integration with Google Photos to share church event photos and videos with the congregation.
-- **Archive Management:** Automatically generates a searchable history of past sermons and messages.
+Needs Node.js 20.9 or later.
 
-## Weekly Content Updates
-
-The app includes specialized scripts to automate the flow from church communications to web content.  
-Currently, a personal gmail is screened every week for this purpose, the content depends on the weekly "主日崇拜" email sent out by church staff.  
-
-- **Smart Fetching:** The system defaults to a **30-day lookback** for new emails to ensure updates are fast and efficient.
-- **Automated Processing:** Raw email data is automatically parsed, cleaned, and converted into Markdown format for the website.
-
-### How to Update
-For detailed, step-by-step instructions on running the weekly update and deploying to production, please refer to the **[Update Guide (update.md)](./update.md)**.
-
-## Technical Overview
-
-- **Framework:** Next.js (React)
-- **Styling:** Vanilla CSS / Tailwind CSS
-- **Deployment:** Containerized (Docker) on Google Cloud Platform (GCP)
-- **Data Source:** Gmail API (for weekly updates), Google Photos API (for media), and local Markdown content
-
----
-
-## Deployment to Google Cloud Platform (GCP)
-
-Since `deploy.ps1` is ignored by source control, this section provides instructions for deploying to **Google Cloud Run** across all platforms (Windows, Linux, and macOS).
-
-### 1. Prerequisites
-- **Node.js 20+**: Install from [nodejs.org](https://nodejs.org/).
-- **Google Cloud SDK**: Install from [cloud.google.com/sdk](https://cloud.google.com/sdk/docs/install).
-- **Docker** (Optional): Useful for testing the containerized build locally.
-
-### 2. Environment Setup
-1.  **Install dependencies:**
-    ```bash
-    cd lricbc-web
-    npm install
-    ```
-2.  **Authenticate with Google Cloud:**
-    ```bash
-    gcloud auth login
-    gcloud config set project lricbc-web
-    ```
-3.  **Prepare Required (Ignored) Files:**
-    The following files are necessary for development and deployment but are ignored by git for security:
-    -   `.env`: Create this file in `lricbc-web/` and add `ADMIN_POST_KEY=your_secure_key`.
-    -   `credentials.json`: Obtain your Google OAuth 2.0 Desktop credentials from the [Google Cloud Console](https://console.cloud.google.com/apis/credentials).
-    -   `token.json`: Automatically generated after your first successful `npm run fetch-updates`.
-
-### 3. Deploy to Cloud Run
-Deployment scripts are provided for both Windows (PowerShell) and Linux/macOS (Bash). These scripts automatically load the `ADMIN_POST_KEY` from your local `.env` file.
-
-**For Linux / macOS:**
 ```bash
-chmod +x deploy.sh
-./deploy.sh
+git clone https://github.com/seldas/lricbc-web.git
+cd lricbc-web
+npm ci
+cp .env.example .env
+npm run dev
 ```
 
-**For Windows (PowerShell):**
-```powershell
-./deploy.ps1
-```
+Open http://localhost:3000.
 
-*Note: These deployment scripts also automatically trigger a full content sync after a successful deployment.*
+## Documentation
 
-### 4. Fast Content Updates (Weekly)
-If you only need to update Markdown content (weekly updates, testimonies, special events) or public assets (gallery, announcements), you don't need to rebuild and redeploy the entire application. Use the synchronization scripts instead:
+| Guide | For |
+|---|---|
+| [ONBOARDING.md](./ONBOARDING.md) | New collaborators (Chinese) |
+| [CLAUDE.md](./CLAUDE.md) | Claude and other AI tools: project rules and map |
+| [docs/setup.md](./docs/setup.md) | Local setup, Google Cloud and Gmail access |
+| [docs/weekly-update.md](./docs/weekly-update.md) | Importing bulletin emails and publishing |
+| [docs/deployment.md](./docs/deployment.md) | Deploying, settings, logs, rollback |
+| [docs/content.md](./docs/content.md) | Events, announcements, gallery, check-in |
 
-**For Linux / macOS:**
-```bash
-chmod +x sync-content.sh
-./sync-content.sh
-```
+This repository is public. Never commit secrets or members' personal information.
 
-**For Windows (PowerShell):**
-```powershell
-./sync-content.ps1
-```
-
-This is much faster and more efficient for weekly maintenance.
-
-### 5. Manual Deployment (Optional)
-If you prefer to run commands manually, follow these steps from the `lricbc-web` directory.
-
-**For Linux / macOS (Bash/Zsh):**
-```bash
-# 1. Create the storage bucket (if not already created)
-gcloud storage buckets create gs://lricbc-web-storage --project lricbc-web --location us-central1
-
-# 2. Deploy the service
-# Replace 'your_secure_key' with the value from your .env file
-gcloud run deploy lricbc-web \
-    --source . \
-    --project lricbc-web \
-    --region us-central1 \
-    --allow-unauthenticated \
-    --set-env-vars "ADMIN_POST_KEY=your_secure_key,DATA_STORAGE_PATH=/app/storage" \
-    --add-volume "name=storage,type=cloud-storage,bucket=lricbc-web-storage" \
-    --add-volume-mount "volume=storage,mount-path=/app/storage"
-```
-
-**For Windows (PowerShell):**
-```powershell
-# 1. Create the storage bucket (if not already created)
-gcloud storage buckets create gs://lricbc-web-storage --project lricbc-web --location us-central1
-
-# 2. Deploy the service
-# Replace 'your_secure_key' with the value from your .env file
-gcloud run deploy lricbc-web `
-    --source . `
-    --project lricbc-web `
-    --region us-central1 `
-    --allow-unauthenticated `
-    --set-env-vars "ADMIN_POST_KEY=your_secure_key,DATA_STORAGE_PATH=/app/storage" `
-    --add-volume "name=storage,type=cloud-storage,bucket=lricbc-web-storage" `
-    --add-volume-mount "volume=storage,mount-path=/app/storage"
-```
-
----
-*For automated weekly content updates, please see [update.md](./update.md).*
+Contact: church@lricbc.org

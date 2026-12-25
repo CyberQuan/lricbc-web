@@ -17,7 +17,7 @@ The site only shows albums that have an entry in `metadata.json`. Nothing keeps 
 
 1. Confirm a Codex-in-Chrome session is connected.
 2. Navigate to `https://photos.google.com` and read the signed-in account indicator — confirm it's `church@lricbc.org`. If it's a different account or logged out, stop and tell the user to sign in as `church@lricbc.org` in that browser, or fall back to the manual path below.
-3. Read `public/gallery/metadata.json` fully — this is the dedup baseline. Never read from or write to `public/gallery/metadata.sample.json`; that file is a separate seed/fallback template, not the live data.
+3. Pull the live copy first, because it may have been changed from `/admin/gallery` or another machine: `gcloud storage cp gs://lricbc-web-storage/public/gallery/metadata.json ./public/gallery/metadata.json`. Then read `public/gallery/metadata.json` fully — this is the dedup baseline. Never read from or write to `public/gallery/metadata.sample.json`; that file is a separate seed/fallback template, not the live data.
 4. Check `.env` has `GCS_REFRESH_TOKEN` set (plus `GCS_CLIENT_ID`/`GCS_CLIENT_SECRET` or the Gmail equivalents) — `npm run sync-content` needs it at the very end, and it's cheap to fail fast here rather than after a long browser session.
 
 **Manual fallback** (no Chrome session, or logged into the wrong account): ask the user to paste a list of `Album Title - Share Link` lines (one per album, sharing already turned on), then skip straight to "Step 4 — Generate field values" using that pasted list instead of scanning the browser.

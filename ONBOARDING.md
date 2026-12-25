@@ -46,7 +46,7 @@ npm run dev
 |---|---|
 | 聯絡表單發郵件 | SMTP 設定；測試時收件人請填自己的郵箱 |
 | 主日簽到 | 測試用的 Google Sheet，以及 Google 本機登入（見 `src/lib/checkin/sheets.ts` 開頭） |
-| 完整相冊列表 | `public/gallery/metadata.json`，此檔不在 Git 裡，請向維護者索取 |
+| 完整相冊和最新週報 | Google Cloud 權限；這些內容存在雲端，不全在 Git 裡（見 `docs/setup.md`） |
 
 ## 3. 專案結構
 
@@ -96,22 +96,23 @@ npm run build
 
 在 `lricbc-web` 資料夾打開 Claude Code。開始時可以說：
 
-> 請先讀 README.md、GEMINI.md 和 ONBOARDING.md，再幫我修改……
+> 幫我在本機運行這個網站，然後修改……
 
 - 每個人在自己的電腦上有各自的副本和對話，修改透過 GitHub 同步。
-- `.claude/` 不在 Git 裡，所以個人設定不會共享。
-- 相冊同步技能的共享版本在 `.agents/skills/update-gallery/`。
+- Claude 會自動讀取 `CLAUDE.md`，並按需要查閱 `docs/` 裡的說明，不需要您另外指定。
+- `.claude/` 裡只有 `skills/`（例如相冊同步）會共享，個人設定不會。
+- 請勿把密碼或密鑰貼到對話裡，直接填在 `.env`。
 
 ## 6. 只由維護者執行
 
 以下操作會影響正式網站，請先與維護者確認：
 
-- `deploy.ps1`、`deploy.sh`：部署網站
+- `deploy.ps1`、`deploy.sh`：部署網站，並會用本機 `.env` 覆蓋正式網站的密鑰
 - `sync-content.ps1`、`sync-content.sh`、`npm run sync-content`：發布內容
 - `npm run fetch-updates`：讀取教會郵箱
 
 需要正式環境的密鑰時，請透過密碼管理器傳遞，不要用郵件、聊天或 Git。
 
-部署步驟見 [README.md](./README.md)，每週更新見 [update.md](./update.md)。
+帳號與權限見 [docs/setup.md](./docs/setup.md)，部署見 [docs/deployment.md](./docs/deployment.md)，郵件更新見 [docs/weekly-update.md](./docs/weekly-update.md)。
 
 有問題請聯絡 church@lricbc.org。
