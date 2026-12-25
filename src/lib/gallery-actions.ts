@@ -5,14 +5,13 @@ import path from 'path';
 import crypto from 'crypto';
 import { cookies, headers } from 'next/headers';
 import { revalidatePath } from 'next/cache';
+import { isValidAdminKey } from './admin-key';
 import { getGalleryEvents, getGalleryAlbumUrl, toPublicGalleryEvent } from './local-gallery';
 import {
   ensureGalleryMetadataStorage,
   getGalleryMetadataStoragePath,
   getGalleryStorageDir
 } from './gallery-storage';
-
-const ADMIN_KEY = process.env.ADMIN_POST_KEY || "lricbc2026";
 
 export async function getGalleriesAction() {
   // Public/unauthenticated caller (the admin page itself has no login gate on
@@ -128,7 +127,7 @@ interface MetadataItem {
 export async function addGalleryEvent(formData: FormData) {
   const key = formData.get('adminKey') as string;
   
-  if (key !== ADMIN_KEY) {
+  if (!isValidAdminKey(key)) {
     return { error: "Invalid Admin Key" };
   }
 

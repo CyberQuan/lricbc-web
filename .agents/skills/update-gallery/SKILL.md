@@ -65,7 +65,7 @@ Use the existing entries in `metadata.json` as the style/format reference (alway
   "title_zh": "2025 西羅亞營活動",
   "date": "2025-09-01",
   "category": "fellowship",
-  "googlePhotosUrl": "https://photos.app.goo.gl/tZmt8vBknFM1tXxE6"
+  "googlePhotosUrl": "https://photos.app.goo.gl/EXAMPLE"
 }
 ```
 

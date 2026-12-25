@@ -42,4 +42,4 @@ This document outlines the foundational mandates, architectural patterns, and en
 
 ## 5. Security & Privacy
 - **Credentials:** Never commit `token.json`, `credentials.json`, or `.env` files.
-- **Contact Messages:** The `contact-messages/` directory contains user data; handle with care and do not log contents.
+- **Contact Messages:** The contact form emails messages and does not store them. Do not log message contents.

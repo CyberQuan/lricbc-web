@@ -2,6 +2,7 @@
 
 import fs from 'fs/promises';
 import path from 'path';
+import { isValidAdminKey } from './admin-key';
 import { getStoragePath } from './storage-paths';
 import { revalidatePath } from 'next/cache';
 
@@ -13,14 +14,12 @@ function getUploadDir() {
   return getStoragePath('public/announcements');
 }
 
-const ADMIN_KEY = process.env.ADMIN_POST_KEY || "lricbc2026"; // Default fallback
-
 import { getSortedPostsData, PostData } from './local-content';
 
 export async function createAnnouncement(formData: FormData) {
   const key = formData.get('adminKey') as string;
   
-  if (key !== ADMIN_KEY) {
+  if (!isValidAdminKey(key)) {
     return { error: "Invalid Admin Key" };
   }
 
@@ -113,7 +112,7 @@ export async function getPosts() {
 }
 
 export async function deletePosts(postIds: string[], adminKey: string) {
-  if (adminKey !== ADMIN_KEY) {
+  if (!isValidAdminKey(adminKey)) {
     return { error: "Invalid Admin Key" };
   }
 

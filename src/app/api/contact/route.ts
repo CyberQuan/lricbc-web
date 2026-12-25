@@ -1,7 +1,4 @@
 import { NextResponse } from 'next/server';
-import { getStoragePath } from '@/lib/storage-paths';
-import fs from 'fs/promises';
-import path from 'path';
 import nodemailer from 'nodemailer';
 
 const MAX_MESSAGE_LENGTH = 4000;
@@ -25,14 +22,7 @@ function escapeHtml(input: string) {
     .replace(/'/g, '&#39;');
 }
 
-function slugify(input: string) {
-  return input
-    .toLowerCase()
-    .replace(/[^a-z0-9]+/g, '-')
-    .replace(/^-+|-+$/g, '')
-    .slice(0, 40);
-}
-
+// Messages are not stored anywhere, so any failure here must reach the visitor.
 async function sendNotification(payload: {
   name: string;
   email: string;
@@ -46,8 +36,7 @@ async function sendNotification(payload: {
   const pass = process.env.EMAIL_SMTP_PASS;
 
   if (!host || !user || !pass || CONTACT_RECIPIENTS.length === 0) {
-    console.warn('Email notification skipped because SMTP settings are missing or recipient list is empty.');
-    return;
+    throw new Error('SMTP settings are missing or the recipient list is empty.');
   }
 
   const transporter = nodemailer.createTransport({
@@ -111,29 +100,14 @@ export async function POST(request: Request) {
     email,
     message,
     receivedAt: new Date().toISOString(),
-    ip: request.headers.get('x-forwarded-for') || 'unknown',
   };
 
   try {
-    const storageDir = getStoragePath('contact-messages');
-    await fs.mkdir(storageDir, { recursive: true });
-
-    const identifier = slugify(`${name}-${email}`) || 'contact';
-    const fileName = `${Date.now()}-${identifier}.json`;
-    const filePath = path.join(storageDir, fileName);
-
-    await fs.writeFile(filePath, JSON.stringify(payload, null, 2), 'utf8');
-
-    try {
-      await sendNotification(payload);
-    } catch (emailError) {
-      console.error('Failed to send contact notification email', emailError);
-    }
-
+    await sendNotification(payload);
     return NextResponse.json({ success: true });
   } catch (error) {
-    console.error('Failed to save contact message', error);
-    return NextResponse.json({ error: 'Unable to store your message right now. Please try again later.' }, { status: 500 });
+    console.error('Failed to send contact message', error);
+    return NextResponse.json({ error: 'Unable to send your message right now. Please try again later or email church@lricbc.org.' }, { status: 500 });
   }
 }
 
