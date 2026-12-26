@@ -33,7 +33,7 @@ export const CHURCH = {
   geo: { latitude: 34.746357, longitude: -92.404665 },
   phone: '+1-405-637-5635',
   phoneDisplay: '(405) 637-5635',
-  email: 'chinesechurch@lricbc.org',
+  email: 'church@lricbc.org',
   foundingYear: 1990,
   denomination: 'Baptist (Baptist Faith and Message 2000)',
   languages: ['zh', 'en'],
